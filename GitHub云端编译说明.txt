@@ -1,0 +1,27 @@
+# 使用 GitHub 云端编译 Windows EXE
+
+本项目已经加入 GitHub Actions 工作流。GitHub 会在 Windows 云端自动编译，不需要在自己的电脑安装 Python。
+
+## 第一次使用
+
+1. 登录 https://github.com/ 并创建一个空仓库（建议命名为 `AStockFloat`）。
+2. 解压本压缩包，把里面的所有文件和 `.github` 文件夹一起上传到仓库根目录。
+   - 网页上传时，确保 `.github/workflows/build-windows.yml` 这个路径也上传成功。
+   - 也可以使用 GitHub Desktop 上传整个文件夹。
+3. 打开仓库的 **Actions** 页面。
+4. 如果页面提示需要启用 Actions，点击启用。
+5. 选择左侧 **Build Windows EXE**，点击 **Run workflow**，再点击绿色的 **Run workflow**。
+6. 等待工作流变成绿色勾号。
+7. 打开这次运行记录，在页面底部 **Artifacts** 区域下载 `A股悬浮盯盘-Windows-便携版`。
+8. 解压下载的文件，运行 `A股悬浮盯盘.exe`。
+
+## 后续更新
+
+修改源码并提交到 main/master 分支后会自动重新编译；也可以在 Actions 页面手动运行。
+
+## 注意
+
+- 下载的是 onedir 便携版，必须保留解压后的整个文件夹，不能只拿出 EXE 单独运行。
+- GitHub Actions 产物默认保留 30 天，需要及时下载。
+- 第一次运行时程序会尝试写入当前 Windows 用户的开机启动项。
+- 腾讯公开行情接口为非官方接口，可能调整或限流；2 秒是轮询间隔，不代表交易所级实时行情。
